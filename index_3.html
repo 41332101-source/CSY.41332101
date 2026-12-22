@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集｜數位三甲_陳思妤</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: rgb(46, 60, 75);
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            background: linear-gradient(135deg, rgb(245, 248, 255), rgb(221, 234, 249), rgb(235, 228, 248));
+            background-attachment: fixed;
+        }
+
+        /* 上方導覽列 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 66px;
+            background-color: rgba(240, 246, 252, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: rgb(35, 55, 77);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo-sub {
+            font-size: 13px;
+            color: rgb(88, 107, 126);
+            border-left: 1px solid rgba(46, 93, 138, 0.25);
+            padding-left: 12px;
+        }
+
+        .navbar > ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            position: relative;
+        }
+
+        .navbar a {
+            display: block;
+            padding: 8px 15px;
+            color: rgb(46, 60, 75);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .navbar > ul > li > a:hover,
+        .navbar > ul > li > a.active {
+            background-color: rgba(183, 211, 238, 0.65);
+            color: rgb(46, 93, 138);
+        }
+
+        /* 下拉選單 */
+        .submenu {
+            display: none !important;
+            list-style: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 150px;
+            margin: 0;
+            padding: 8px;
+            background-color: rgb(245, 249, 255);
+            border: 1px solid white;
+            border-radius: 14px;
+            flex-direction: column;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown:hover .submenu {
+            display: flex !important;
+        }
+
+        .submenu a {
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+
+        .submenu a:hover {
+            background-color: rgba(183, 211, 238, 0.55);
+            color: rgb(46, 93, 138);
+        }
+
+        /* 主要內容區 */
+        .content {
+            width: 90%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 90px 0 40px;
+        }
+
+        /* 頁面標題區 */
+        .page-hero {
+            padding: 34px 40px;
+            margin-bottom: 26px;
+            border-radius: 24px;
+            background-color: rgba(255, 255, 255, 0.72);
+            border: 1px solid white;
+            box-shadow: 0 8px 24px rgba(74, 108, 145, 0.08);
+        }
+
+        .page-sub {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 6px;
+            background: linear-gradient(90deg, rgb(46, 93, 138), rgb(118, 92, 168));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-hero h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+            color: rgb(35, 55, 77);
+            letter-spacing: 2px;
+        }
+
+        .page-hero p.desc {
+            margin: 0 0 18px;
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 分類快速按鈕 */
+        .filter-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill-link {
+            padding: 7px 16px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(183, 211, 238, 0.85);
+            color: rgb(35, 55, 77);
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .pill-link:hover {
+            background-color: rgb(183, 211, 238);
+            color: rgb(46, 93, 138);
+        }
+
+        /* 作品分類卡片區塊 */
+        .section {
+            padding: 28px 30px;
+            margin-bottom: 26px;
+            border-radius: 22px;
+            background-color: rgba(255, 255, 255, 0.62);
+            border: 1px solid white;
+            box-shadow: 0 8px 24px rgba(74, 108, 145, 0.08);
+            scroll-margin-top: 86px;
+        }
+
+        .section h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+            color: rgb(35, 55, 77);
+        }
+
+        .section h2 span {
+            font-size: 12px;
+            color: rgb(46, 93, 138);
+            margin-left: 6px;
+            letter-spacing: 1px;
+        }
+
+        .section-desc {
+            margin: 0 0 20px;
+            font-size: 14px;
+            line-height: 1.75;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 作品格狀排版 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .works-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .works-grid.one-col {
+            grid-template-columns: 1fr;
+        }
+
+        .work-card {
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(74, 108, 145, 0.06);
+            display: flex;
+            flex-direction: column;
+            cursor: default;
+        }
+
+        .work-img-box {
+            width: 100%;
+            height: 230px;
+            padding: 12px;
+            background-color: rgb(245, 249, 255);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .work-img-box.tall {
+            height: auto;
+            padding: 16px;
+        }
+
+        .work-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .work-img-pair {
+            width: 100%;
+            height: 230px;
+            padding: 12px;
+            background-color: rgb(245, 249, 255);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .work-img-pair img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .pair-grid {
+            margin-top: 18px;
+        }
+
+        .work-info {
+            padding: 14px 16px 16px;
+        }
+
+        .work-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            margin-bottom: 8px;
+            border-radius: 14px;
+            background-color: rgba(226, 238, 250, 0.85);
+            color: rgb(46, 93, 138);
+            font-size: 11.5px;
+            font-weight: bold;
+        }
+
+        .work-info h3 {
+            margin: 0 0 6px;
+            font-size: 15.5px;
+            color: rgb(35, 55, 77);
+        }
+
+        .work-info p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.65;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 子分類標題 */
+        .sub-heading {
+            margin: 26px 0 14px;
+            padding-left: 12px;
+            border-left: 3px solid rgb(122, 161, 197);
+            font-size: 16px;
+            color: rgb(35, 55, 77);
+        }
+
+        /* 影片卡片 */
+        .work-video-box {
+            width: 100%;
+            height: 230px;
+            padding: 12px;
+            background-color: rgb(245, 249, 255);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .work-video-box video {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            background-color: rgb(20, 30, 40);
+        }
+
+        .work-video-box.large {
+            height: 400px;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 20px 16px 10px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 平板與手機版 */
+        @media (max-width: 850px) {
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0 14px;
+            }
+
+            .logo-sub {
+                display: none;
+            }
+
+            .navbar a {
+                padding: 7px 10px;
+                font-size: 13px;
+            }
+
+            .page-hero {
+                padding: 24px 20px;
+            }
+
+            .page-hero h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 22px 18px;
+            }
+
+            .works-grid,
+            .works-grid.two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .work-img-box {
+                height: 220px;
+            }
+
+            .work-video-box.large {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 上方導覽列 -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index_2.html" class="logo">★ YU ART</a>
+            <span class="logo-sub">數位三甲_陳思妤</span>
+        </div>
+
+        <ul>
+            <li><a href="index_2.html">首頁</a></li>
+
+            <li class="dropdown">
+                <a href="index_3.html" class="active">作品集 ▾</a>
+                <ul class="submenu">
+                    <li><a href="#graphic">平面作品</a></li>
+                    <li><a href="#drawing">手繪作品</a></li>
+                    <li><a href="#other">其他作品</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="index_4.html">接案類型 ▾</a>
+                <ul class="submenu">
+                    <li><a href="index_4.html#handwork">手繪接案</a></li>
+                    <li><a href="index_4.html#digital">虛擬作品</a></li>
+                </ul>
+            </li>
+
+            <li><a href="index_2.html#experience">個人經歷</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主要內容 -->
+    <div class="content">
+
+        <!-- 頁面標題 -->
+        <div class="page-hero">
+            <p class="page-sub">SELECTED WORKS · YU ART PORTFOLIO</p>
+            <h1>★ 我的作品集</h1>
+            <p class="desc">
+                這裡整理了我的平面設計、手繪創作與立體造型作品，歡迎依照分類瀏覽不同媒材與風格的創作。
+            </p>
+            <div class="filter-links">
+                <a href="#graphic" class="pill-link">平面作品</a>
+                <a href="#drawing" class="pill-link">手繪作品</a>
+                <a href="#other" class="pill-link">其他作品</a>
+            </div>
+        </div>
+
+        <!-- 平面作品 -->
+        <div class="section" id="graphic">
+            <h2>★ 平面作品 <span>GRAPHIC DESIGN</span></h2>
+            <p class="section-desc">結合視覺排版、插畫與主題企劃的海報與設計作品。</p>
+
+            <div class="works-grid two-col">
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/Dr. Morita.jpg" alt="森田藥妝保濕面膜海報">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">平面設計</span>
+                        <h3>森田保濕面膜宣傳海報</h3>
+                        <p>以藍色插畫群像與亞洲地圖呈現品牌形象的商業海報。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/D.jpg" alt="蝶言蝶語・穿花蛺蝶">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">專題展板</span>
+                        <h3>蝶言蝶語《穿花蛺蝶》</h3>
+                        <p>結合台灣寬尾鳳蝶生態保育與書架筆筒設計的說明展板。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/Halloween-2.jpg" alt="萬聖節蛇骨海報">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">插畫海報</span>
+                        <h3>Happy Halloween・蛇骨</h3>
+                        <p>以黑白色系與放射狀線條營造萬聖節氛圍的數位插畫。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/Halloween-3.jpg" alt="萬聖節對稱圖騰海報">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">圖騰設計</span>
+                        <h3>Happy Halloween・圖騰</h3>
+                        <p>以對稱結構與暗紅色調構成的節慶主題視覺設計。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手繪作品 -->
+        <div class="section" id="drawing">
+            <h2>★ 手繪作品 <span>HAND-DRAWN &amp; ILLUSTRATION</span></h2>
+            <p class="section-desc">涵蓋水彩、素描、水墨、色鉛筆、麥克筆與點描等手繪媒材創作。</p>
+
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N01.jpg" alt="大甲媽祖・鎮瀾宮">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">水彩</span>
+                        <h3>鎮瀾宮・媽祖信仰</h3>
+                        <p>描繪香火鼎盛與信仰傳承意象的水彩作品。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N02.jpg" alt="凝視之獅">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">黑白素描</span>
+                        <h3>凝視之獅</h3>
+                        <p>著重光影層次與毛髮質感的黑白動物創作。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N04.jpg" alt="歲月與貓">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">水墨彩繪</span>
+                        <h3>歲月與貓</h3>
+                        <p>以細膩皺紋與眼神對比表現時光感的人物畫作。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N05.jpg" alt="樂成宮參拜">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">水彩</span>
+                        <h3>樂成宮參拜</h3>
+                        <p>捕捉廟宇燈籠與信徒祈福瞬間的水彩寫生。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N06.jpg" alt="媽祖遶境・扛轎">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">水彩</span>
+                        <h3>媽祖遶境・扛轎</h3>
+                        <p>呈現民俗遶境熱鬧氣氛與人物動態的水彩作品。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N07.jpg" alt="西洋梨靜物">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">色鉛筆</span>
+                        <h3>西洋梨靜物練習</h3>
+                        <p>運用疊色表現果皮光澤與冷暖陰影變化。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N09.jpg" alt="龍蝦寫實">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">麥克筆</span>
+                        <h3>龍蝦寫實描繪</h3>
+                        <p>以高彩度層次刻畫甲殼光澤與細節的手繪作品。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/Halloween-1.jpg" alt="萬聖節點描插畫">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">代針筆點描</span>
+                        <h3>Happy Halloween・點描</h3>
+                        <p>以點與線條堆疊明暗質感的萬聖節插畫。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/P_1.jpg" alt="似顏繪作品一">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">似顏繪</span>
+                        <h3>人像似顏繪・一</h3>
+                        <p>結合鮮明色塊與趣味背景圖紋的麥克筆人像。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/P_2.jpg" alt="似顏繪作品二">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">似顏繪</span>
+                        <h3>人像似顏繪・二</h3>
+                        <p>俐落線條與溫暖配色搭配的校園人像繪畫。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/P_3.jpg" alt="似顏繪作品三">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">似顏繪</span>
+                        <h3>人像似顏繪・三</h3>
+                        <p>柔和色調表現人物神韻的麥克筆手繪人像。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="works-grid two-col pair-grid">
+                <div class="work-card">
+                    <div class="work-img-pair">
+                        <img src="images/coffe_1_1.jpg" alt="咖啡杯手繪作品（一）杯身示意">
+                        <img src="images/coffe_1_2.jpg" alt="咖啡杯手繪作品（一）展開圖">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">手繪作品</span>
+                        <h3>咖啡杯・一（示意圖／展開圖）</h3>
+                        <p>結合天燈與廟宇石獅意象的手繪咖啡杯創作與展開原稿。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-pair">
+                        <img src="images/coffe_2_1.jpg" alt="咖啡杯手繪作品（二）杯身示意">
+                        <img src="images/coffe_2_2.jpg" alt="咖啡杯手繪作品（二）展開圖">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">手繪作品</span>
+                        <h3>咖啡杯・二（示意圖／展開圖）</h3>
+                        <p>融入鎮瀾宮、櫻花與小火車元素的手繪咖啡杯創作與展開原稿。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 其他作品 -->
+        <div class="section" id="other">
+            <h2>★ 其他作品 <span>3D, VIDEO &amp; PROJECT</span></h2>
+            <p class="section-desc">立體造型、瓦楞紙家具、陶藝手作，以及影音與專題作品。</p>
+
+            <h3 class="sub-heading">立體造型與陶藝</h3>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/JCH_2.jpg" alt="鯨向海・瓦楞紙造型椅展覽">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">立體創作</span>
+                        <h3>鯨向海・展示現場</h3>
+                        <p>以卡榫結構製作的鯨魚造型瓦楞紙椅與搭配海報。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N03.jpg" alt="刻紋陶杯">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">陶藝手作</span>
+                        <h3>刻紋陶杯</h3>
+                        <p>結合線刻雲紋與釉彩點綴的手捏陶藝作品。</p>
+                    </div>
+                </div>
+
+                <div class="work-card">
+                    <div class="work-img-box">
+                        <img src="images/N08.jpg" alt="小屋燭台">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">陶藝手作</span>
+                        <h3>暖光小屋燭台</h3>
+                        <p>鏤空窗戶設計，點亮後營造溫馨光影的陶藝燭台。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">影音作品</h3>
+            <div class="works-grid one-col">
+                <div class="work-card">
+                    <div class="work-video-box large">
+                        <video controls controlsList="nodownload" disablePictureInPicture preload="metadata" oncontextmenu="return false;">
+                            <source src="41332101_Ubike.mp4" type="video/mp4">
+                            您的瀏覽器不支援播放此影片。
+                        </video>
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">影音作品</span>
+                        <h3>Ubike 影音作品</h3>
+                        <p>請直接於網頁內播放觀賞。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sub-heading">專題作品</h3>
+            <div class="works-grid one-col">
+                <div class="work-card">
+                    <div class="work-img-box tall">
+                        <img src="images/FF_2_page-0001.jpg" alt="專題作品">
+                    </div>
+                    <div class="work-info">
+                        <span class="work-tag">專題</span>
+                        <h3>專題作品集</h3>
+                        <p>專題展示內容。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 頁尾 -->
+        <footer>
+            ★ YU ART PORTFOLIO © 2026 ★
+        </footer>
+
+    </div>
+
+    <!-- 防右鍵與拖曳下載保護 -->
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest('.work-img-box, .work-img-pair, video')) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO') {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

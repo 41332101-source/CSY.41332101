@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接案類型｜數位三甲_陳思妤</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: rgb(46, 60, 75);
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            background: linear-gradient(135deg, rgb(245, 248, 255), rgb(221, 234, 249), rgb(235, 228, 248));
+            background-attachment: fixed;
+        }
+
+        /* 上方導覽列 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 66px;
+            background-color: rgba(240, 246, 252, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: rgb(35, 55, 77);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .logo-sub {
+            font-size: 13px;
+            color: rgb(88, 107, 126);
+            border-left: 1px solid rgba(46, 93, 138, 0.25);
+            padding-left: 12px;
+        }
+
+        .navbar > ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            position: relative;
+        }
+
+        .navbar a {
+            display: block;
+            padding: 8px 15px;
+            color: rgb(46, 60, 75);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .navbar > ul > li > a:hover,
+        .navbar > ul > li > a.active {
+            background-color: rgba(183, 211, 238, 0.65);
+            color: rgb(46, 93, 138);
+        }
+
+        /* 下拉選單 */
+        .submenu {
+            display: none !important;
+            list-style: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 150px;
+            margin: 0;
+            padding: 8px;
+            background-color: rgb(245, 249, 255);
+            border: 1px solid white;
+            border-radius: 14px;
+            flex-direction: column;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown:hover .submenu {
+            display: flex !important;
+        }
+
+        .submenu a {
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+
+        .submenu a:hover {
+            background-color: rgba(183, 211, 238, 0.55);
+            color: rgb(46, 93, 138);
+        }
+
+        /* 主要內容區 */
+        .content {
+            width: 90%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 90px 0 40px;
+        }
+
+        /* 頁面標題區 */
+        .page-hero {
+            padding: 34px 40px;
+            margin-bottom: 26px;
+            border-radius: 24px;
+            background-color: rgba(255, 255, 255, 0.72);
+            border: 1px solid white;
+            box-shadow: 0 8px 24px rgba(74, 108, 145, 0.08);
+        }
+
+        .page-sub {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 0 0 6px;
+            background: linear-gradient(90deg, rgb(46, 93, 138), rgb(118, 92, 168));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-hero h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+            color: rgb(35, 55, 77);
+            letter-spacing: 2px;
+        }
+
+        .page-hero p.desc {
+            margin: 0 0 18px;
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 分類快速按鈕 */
+        .filter-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill-link {
+            padding: 7px 16px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(183, 211, 238, 0.85);
+            color: rgb(35, 55, 77);
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .pill-link:hover {
+            background-color: rgb(183, 211, 238);
+            color: rgb(46, 93, 138);
+        }
+
+        /* 各內容區塊 */
+        .section {
+            padding: 28px 30px;
+            margin-bottom: 26px;
+            border-radius: 22px;
+            background-color: rgba(255, 255, 255, 0.62);
+            border: 1px solid white;
+            box-shadow: 0 8px 24px rgba(74, 108, 145, 0.08);
+            scroll-margin-top: 86px;
+        }
+
+        .section h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+            color: rgb(35, 55, 77);
+        }
+
+        .section h2 span {
+            font-size: 12px;
+            color: rgb(46, 93, 138);
+            margin-left: 6px;
+            letter-spacing: 1px;
+        }
+
+        .section-desc {
+            margin: 0 0 20px;
+            font-size: 14px;
+            line-height: 1.75;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 接案項目卡片（靜態展示，無互動） */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .service-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .service-card {
+            padding: 20px 18px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid white;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(74, 108, 145, 0.06);
+            cursor: default;
+        }
+
+        .service-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            background-color: rgba(226, 238, 250, 0.85);
+            color: rgb(46, 93, 138);
+            font-size: 11.5px;
+            font-weight: bold;
+        }
+
+        .service-card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: rgb(35, 55, 77);
+        }
+
+        .service-card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgb(88, 107, 126);
+        }
+
+        .service-meta {
+            padding-top: 10px;
+            border-top: 1px solid rgba(46, 93, 138, 0.12);
+            font-size: 12.5px;
+            line-height: 1.8;
+            color: rgb(46, 60, 75);
+        }
+
+        /* 參考範例圖（靜態展示，防下載） */
+        .sample-label {
+            margin: 0 0 12px;
+            padding-left: 12px;
+            border-left: 3px solid rgb(122, 161, 197);
+            font-size: 15px;
+            color: rgb(35, 55, 77);
+        }
+
+        .sample-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .sample-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .sample-grid.two-col .sample-carousel-viewport {
+            height: 280px;
+        }
+
+        .sample-card {
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(74, 108, 145, 0.06);
+            cursor: default;
+        }
+
+        .sample-img-box {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            background-color: rgb(245, 249, 255);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sample-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .sample-caption {
+            margin: 0;
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 13px;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 三分類同步輪播（防下載） */
+        .sample-card.carousel-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sample-carousel-viewport {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background-color: rgb(245, 249, 255);
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 10px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateX(-100%);
+            visibility: hidden;
+        }
+
+        .carousel-slide.active {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .carousel-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border: 1px solid rgba(183, 211, 238, 0.9);
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.88);
+            color: rgb(46, 93, 138);
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(74, 108, 145, 0.14);
+            transition: background-color 0.2s, transform 0.2s;
+            z-index: 2;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgb(183, 211, 238);
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .carousel-btn.prev {
+            left: 6px;
+        }
+
+        .carousel-btn.next {
+            right: 6px;
+        }
+
+        .carousel-footer {
+            padding: 11px 12px;
+            text-align: center;
+        }
+
+        .carousel-caption {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: bold;
+            color: rgb(35, 55, 77);
+        }
+
+        /* 標題區內嵌合作流程 */
+        .hero-process {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(46, 93, 138, 0.14);
+            scroll-margin-top: 86px;
+        }
+
+        .hero-process-title {
+            margin: 0 0 14px;
+            font-size: 16px;
+            color: rgb(35, 55, 77);
+        }
+
+        .hero-process-title span {
+            font-size: 11.5px;
+            color: rgb(46, 93, 138);
+            margin-left: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* 委託流程 */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .step-card {
+            padding: 18px 16px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid white;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(74, 108, 145, 0.06);
+            cursor: default;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            line-height: 34px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgb(206, 226, 247), rgb(163, 196, 230));
+            color: rgb(35, 55, 77);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+            color: rgb(35, 55, 77);
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 聯絡方式（與首頁一致） */
+        .contact-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 28px;
+            border-radius: 22px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid white;
+            box-shadow: 0 8px 24px rgba(74, 108, 145, 0.08);
+            scroll-margin-top: 86px;
+        }
+
+        .contact-intro h2 {
+            margin: 0 0 4px;
+            font-size: 18px;
+            color: rgb(35, 55, 77);
+        }
+
+        .contact-intro p {
+            margin: 0;
+            font-size: 12.5px;
+            color: rgb(88, 107, 126);
+        }
+
+        .contact-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .contact-item {
+            padding-left: 18px;
+            border-left: 1px solid rgba(46, 93, 138, 0.2);
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: rgb(35, 55, 77);
+        }
+
+        .contact-item a {
+            font-size: 13px;
+            color: rgb(46, 93, 138);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* 頁尾 */
+        footer {
+            text-align: center;
+            padding: 26px 16px 10px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            color: rgb(88, 107, 126);
+        }
+
+        /* 平板與手機版 */
+        @media (max-width: 850px) {
+            .service-grid,
+            .sample-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-item {
+                border-left: none;
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0 14px;
+            }
+
+            .logo-sub {
+                display: none;
+            }
+
+            .navbar a {
+                padding: 7px 10px;
+                font-size: 13px;
+            }
+
+            .page-hero {
+                padding: 24px 20px;
+            }
+
+            .page-hero h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 22px 18px;
+            }
+
+            .service-grid,
+            .service-grid.two-col,
+            .sample-grid,
+            .sample-grid.two-col,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sample-carousel-viewport,
+            .sample-grid.two-col .sample-carousel-viewport {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 上方導覽列 -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="index_2.html" class="logo">★ YU ART</a>
+            <span class="logo-sub">數位三甲_陳思妤</span>
+        </div>
+
+        <ul>
+            <li><a href="index_2.html">首頁</a></li>
+
+            <li class="dropdown">
+                <a href="index_3.html">作品集 ▾</a>
+                <ul class="submenu">
+                    <li><a href="index_3.html#graphic">平面作品</a></li>
+                    <li><a href="index_3.html#drawing">手繪作品</a></li>
+                    <li><a href="index_3.html#other">其他作品</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="index_4.html" class="active">接案類型 ▾</a>
+                <ul class="submenu">
+                    <li><a href="#handwork">手繪接案</a></li>
+                    <li><a href="#digital">虛擬作品</a></li>
+                </ul>
+            </li>
+
+            <li><a href="index_2.html#experience">個人經歷</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主要內容 -->
+    <div class="content">
+
+        <!-- 頁面標題 + 合作流程 -->
+        <div class="page-hero">
+            <p class="page-sub">COMMISSIONS &amp; SERVICES · YU ART</p>
+            <h1>★ 接案類型</h1>
+            <p class="desc">
+                提供手繪創作與數位設計等合作項目，若有委託需求歡迎先參考下方流程與說明，並透過 Email 或 Instagram 私訊討論細節與報價。
+            </p>
+            <div class="filter-links">
+                <a href="#handwork" class="pill-link">手繪接案</a>
+                <a href="#digital" class="pill-link">虛擬作品</a>
+                <a href="#contact" class="pill-link">聯絡方式</a>
+            </div>
+
+            <div class="hero-process" id="process">
+                <h2 class="hero-process-title">★ 合作流程 <span>PROCESS</span></h2>
+                <div class="process-grid">
+                    <div class="step-card">
+                        <span class="step-num">01</span>
+                        <h3>私訊洽談</h3>
+                        <p>提供需求內容、參考風格、尺寸與預計交付時間。</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">02</span>
+                        <h3>確認報價</h3>
+                        <p>討論細節並確認金額與工時，同意後開始排程製作。</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">03</span>
+                        <h3>草稿確認</h3>
+                        <p>提供初稿確認構圖與方向，可於此階段提出調整。</p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">04</span>
+                        <h3>完稿交付</h3>
+                        <p>完成作品後確認並寄送實體作品或數位檔案。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手繪接案 -->
+        <div class="section" id="handwork">
+            <h2>★ 手繪接案 <span>HANDWORK</span></h2>
+            <p class="section-desc">以實體手繪媒材創作，適合個人似顏繪、水彩國畫刺青圖與春聯設計委託。</p>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <span class="service-tag">似顏繪</span>
+                    <h3>人像似顏繪／速寫</h3>
+                    <p>依提供照片繪製個人、情侶或寵物Q版／寫實風格人像。</p>
+                    <div class="service-meta">
+                        媒材：麥克筆／色鉛筆／代針筆<br>
+                        費用：依人數與尺寸私訊報價
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-tag">刺青圖繪製</span>
+                    <h3>手繪水彩／國畫／刺青圖</h3>
+                    <p>結合水彩暈染與國畫筆意，繪製客製化刺青圖稿與意象創作。</p>
+                    <div class="service-meta">
+                        媒材：水彩／水墨／綜合媒材<br>
+                        費用：依尺寸與複雜度私訊報價
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-tag">節慶手寫</span>
+                    <h3>春聯設計</h3>
+                    <p>客製化手寫春聯與創意吉祥圖樣設計，為節慶增添獨特氛圍。</p>
+                    <div class="service-meta">
+                        形式：實體手寫原稿<br>
+                        費用：依尺寸與張數私訊報價
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sample-label">風格參考</h3>
+            <div class="sample-grid" id="handworkCarousels" data-carousel-group>
+                <!-- 分類一：人像似顏繪／速寫 -->
+                <div class="sample-card carousel-card" data-carousel>
+                    <div class="sample-carousel-viewport">
+                        <div class="carousel-track">
+                            <div class="carousel-slide active">
+                                <img src="images/IMG_07.jpg" alt="似顏繪作品 IMG_07">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_12.jpg" alt="似顏繪作品 IMG_12">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/P_1.jpg" alt="似顏繪作品 P_1">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/P_2.jpg" alt="似顏繪作品 P_2">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/P_3.jpg" alt="似顏繪作品 P_3">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_03.jpg" alt="似顏繪作品 IMG_03">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_08.jpg" alt="似顏繪作品 IMG_08">
+                            </div>
+                        </div>
+                        <button type="button" class="carousel-btn prev" aria-label="上一張">‹</button>
+                        <button type="button" class="carousel-btn next" aria-label="下一張">›</button>
+                    </div>
+                    <div class="carousel-footer">
+                        <p class="carousel-caption">人像似顏繪／速寫</p>
+                    </div>
+                </div>
+
+                <!-- 分類二：手繪水彩／國畫／刺青圖 -->
+                <div class="sample-card carousel-card" data-carousel>
+                    <div class="sample-carousel-viewport">
+                        <div class="carousel-track">
+                            <div class="carousel-slide active">
+                                <img src="images/Halloween-1.jpg" alt="手繪作品 Halloween-1">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/N07.jpg" alt="手繪作品 N07">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/N06.jpg" alt="手繪作品 N06">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/N02.jpg" alt="手繪作品 N02">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/N09.jpg" alt="手繪作品 N09">
+                            </div>
+                        </div>
+                        <button type="button" class="carousel-btn prev" aria-label="上一張">‹</button>
+                        <button type="button" class="carousel-btn next" aria-label="下一張">›</button>
+                    </div>
+                    <div class="carousel-footer">
+                        <p class="carousel-caption">手繪水彩／國畫／刺青圖</p>
+                    </div>
+                </div>
+
+                <!-- 分類三：春聯設計 -->
+                <div class="sample-card carousel-card" data-carousel>
+                    <div class="sample-carousel-viewport">
+                        <div class="carousel-track">
+                            <div class="carousel-slide active">
+                                <img src="images/IMG_01.jpg" alt="春聯作品 IMG_01">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_02.jpg" alt="春聯作品 IMG_02">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_04.jpg" alt="春聯作品 IMG_04">
+                            </div>
+                        </div>
+                        <button type="button" class="carousel-btn prev" aria-label="上一張">‹</button>
+                        <button type="button" class="carousel-btn next" aria-label="下一張">›</button>
+                    </div>
+                    <div class="carousel-footer">
+                        <p class="carousel-caption">春聯設計</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 虛擬作品 -->
+        <div class="section" id="digital">
+            <h2>★ 虛擬作品 <span>DIGITAL &amp; DESIGN</span></h2>
+            <p class="section-desc">結合數位繪圖與設計軟體，提供主視覺海報、LOGO 設計、插畫視覺與多媒體相關製作。</p>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <span class="service-tag">平面與識別</span>
+                    <h3>主視覺海報／LOGO設計</h3>
+                    <p>活動主視覺、宣傳海報、展板排版與品牌專屬數位 LOGO 標誌設計。</p>
+                    <div class="service-meta">
+                        交付：高解析度電子檔（依方案確認格式）<br>
+                        費用：依規格與修改次數私訊報價
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-tag">多媒體</span>
+                    <h3>基礎3D建模／簡易網頁</h3>
+                    <p>簡易 3D 造型呈現或個人作品集型態的靜態網頁。</p>
+                    <div class="service-meta">
+                        形式：依專案需求與時程確認<br>
+                        費用：私訊討論報價
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-tag">數位插畫</span>
+                    <h3>主題插畫／角色圖</h3>
+                    <p>節慶賀圖、品牌吉祥物延伸插畫或個人頭貼電子檔繪製。</p>
+                    <div class="service-meta">
+                        交付：JPG / PNG 高解析度電子檔<br>
+                        費用：依尺寸與用途私訊報價
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="sample-label">風格參考</h3>
+            <div class="sample-grid two-col" id="digitalCarousels" data-carousel-group>
+                <!-- 分類一：主視覺海報／LOGO設計 -->
+                <div class="sample-card carousel-card" data-carousel>
+                    <div class="sample-carousel-viewport">
+                        <div class="carousel-track">
+                            <div class="carousel-slide active">
+                                <img src="images/Dr. Morita.jpg" alt="主視覺海報與LOGO作品 Dr. Morita">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_09.jpg" alt="主視覺海報與LOGO作品 IMG_09">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_05.jpg" alt="主視覺海報與LOGO作品 IMG_05">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/P_5.png" alt="主視覺海報與LOGO作品 P_5">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/IMG_06.jpg" alt="主視覺海報與LOGO作品 IMG_06">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/P_4.jpeg" alt="主視覺海報與LOGO作品 P_4">
+                            </div>
+                        </div>
+                        <button type="button" class="carousel-btn prev" aria-label="上一張">‹</button>
+                        <button type="button" class="carousel-btn next" aria-label="下一張">›</button>
+                    </div>
+                    <div class="carousel-footer">
+                        <p class="carousel-caption">主視覺海報／LOGO設計</p>
+                    </div>
+                </div>
+
+                <!-- 分類二：主題插畫／角色圖 -->
+                <div class="sample-card carousel-card" data-carousel>
+                    <div class="sample-carousel-viewport">
+                        <div class="carousel-track">
+                            <div class="carousel-slide active">
+                                <img src="images/Halloween-1.jpg" alt="主題插畫與角色圖 Halloween-1">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/Halloween-2.jpg" alt="主題插畫與角色圖 Halloween-2">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/Halloween-3.jpg" alt="主題插畫與角色圖 Halloween-3">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/P_1.jpg" alt="主題插畫與角色圖 P_1">
+                            </div>
+                        </div>
+                        <button type="button" class="carousel-btn prev" aria-label="上一張">‹</button>
+                        <button type="button" class="carousel-btn next" aria-label="下一張">›</button>
+                    </div>
+                    <div class="carousel-footer">
+                        <p class="carousel-caption">主題插畫／角色圖</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 聯絡方式 -->
+        <div class="contact-bar" id="contact">
+            <div class="contact-intro">
+                <h2>聯絡方式</h2>
+                <p>有接案或合作想法嗎？歡迎透過以下方式與我聯絡</p>
+            </div>
+
+            <div class="contact-items">
+                <div class="contact-item">
+                    <span class="contact-label">✉️ Email</span>
+                    <a href="mailto:sihyu0527@gmail.com">sihyu0527@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-label">📷 Instagram</span>
+                    <a href="https://www.instagram.com/yuart06/" target="_blank">@yuart06</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 頁尾 -->
+        <footer>
+            ★ YU ART PORTFOLIO © 2026 ★
+        </footer>
+
+    </div>
+
+    <!-- 防右鍵與拖曳下載保護 + 三分類同步輪播 -->
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest('.sample-img-box, .sample-carousel-viewport')) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+
+        (function () {
+            document.querySelectorAll('[data-carousel-group]').forEach(function (grid) {
+                const controllers = Array.from(grid.querySelectorAll('[data-carousel]')).map(function (card) {
+                    const slides = card.querySelectorAll('.carousel-slide');
+                    const prevBtn = card.querySelector('.carousel-btn.prev');
+                    const nextBtn = card.querySelector('.carousel-btn.next');
+
+                    let currentIndex = 0;
+                    let isAnimating = false;
+
+                    function slideRightTo(targetIndex) {
+                        if (isAnimating || slides.length <= 1) return;
+                        const nextIndex = (targetIndex + slides.length) % slides.length;
+                        if (nextIndex === currentIndex) return;
+
+                        isAnimating = true;
+                        const currentSlide = slides[currentIndex];
+                        const nextSlide = slides[nextIndex];
+
+                        // 將下一張定位在左側，強制重繪後統一向右滑動
+                        nextSlide.style.transition = 'none';
+                        nextSlide.style.transform = 'translateX(-100%)';
+                        nextSlide.style.visibility = 'visible';
+                        void nextSlide.offsetWidth;
+
+                        const anim = 'transform 0.55s ease';
+                        currentSlide.style.transition = anim;
+                        nextSlide.style.transition = anim;
+                        currentSlide.style.transform = 'translateX(100%)';
+                        nextSlide.style.transform = 'translateX(0)';
+
+                        setTimeout(function () {
+                            currentSlide.classList.remove('active');
+                            currentSlide.style.transition = 'none';
+                            currentSlide.style.visibility = 'hidden';
+                            currentSlide.style.transform = 'translateX(-100%)';
+
+                            nextSlide.classList.add('active');
+                            currentIndex = nextIndex;
+                            isAnimating = false;
+                        }, 580);
+                    }
+
+                    prevBtn.addEventListener('click', function () {
+                        slideRightTo(currentIndex - 1);
+                        restartAutoPlay();
+                    });
+
+                    nextBtn.addEventListener('click', function () {
+                        slideRightTo(currentIndex + 1);
+                        restartAutoPlay();
+                    });
+
+                    return {
+                        next: function () {
+                            slideRightTo(currentIndex + 1);
+                        }
+                    };
+                });
+
+                let timerId = null;
+
+                function startAutoPlay() {
+                    stopAutoPlay();
+                    timerId = setInterval(function () {
+                        controllers.forEach(function (ctrl) {
+                            ctrl.next();
+                        });
+                    }, 3000);
+                }
+
+                function stopAutoPlay() {
+                    if (timerId !== null) {
+                        clearInterval(timerId);
+                        timerId = null;
+                    }
+                }
+
+                function restartAutoPlay() {
+                    startAutoPlay();
+                }
+
+                grid.addEventListener('mouseenter', stopAutoPlay);
+                grid.addEventListener('mouseleave', startAutoPlay);
+
+                startAutoPlay();
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
